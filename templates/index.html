@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detect malicious QR codes using deep learning models. Upload a QR code image to classify it as benign or malicious using Custom CNN and MobileNetV2.">
+  <title>QR Shield — Malicious QR Code Detector</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- App Container -->
+  <main class="app">
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        ITE-5410 Deep Learning
+      </div>
+      <h1 class="hero__title">QR Shield</h1>
+      <p class="hero__subtitle">
+        Detect malicious QR codes instantly using deep learning. Upload a QR code image and our trained models will classify it as <strong>benign</strong> or <strong>malicious</strong> — no URL decoding required.
+      </p>
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__value">99.88%</div>
+          <div class="stat__label">CNN Accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">97.07%</div>
+          <div class="stat__label">MobileNet Accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">1.0</div>
+          <div class="stat__label">AUC-ROC Score</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">23K+</div>
+          <div class="stat__label">Images Trained</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="glass-card upload-section" id="upload-section">
+      <div class="upload-section__title">
+        <span class="upload-section__title-icon">📤</span>
+        Upload QR Code
+      </div>
+
+      <div class="drop-zone" id="drop-zone">
+        <span class="drop-zone__icon">🔍</span>
+        <p class="drop-zone__text"><strong>Drag & drop</strong> your QR code image here</p>
+        <p class="drop-zone__hint">or click to browse · PNG, JPG, GIF, BMP, WebP · Max 10 MB</p>
+        <input type="file" class="drop-zone__input" id="file-input" accept="image/*">
+      </div>
+
+      <!-- Image Preview -->
+      <div class="preview" id="preview">
+        <div class="preview__container">
+          <img class="preview__image" id="preview-image" alt="QR Code Preview">
+          <div class="preview__info">
+            <div class="preview__filename" id="preview-filename"></div>
+            <div class="preview__filesize" id="preview-filesize"></div>
+            <div class="preview__actions">
+              <button class="btn btn--primary btn--lg" id="analyze-btn">
+                🛡️ Analyze QR Code
+              </button>
+              <button class="btn btn--ghost" id="clear-btn">
+                ✕ Clear
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div class="spinner" id="spinner">
+      <div class="spinner__ring"></div>
+      <div class="spinner__text">Analyzing with both models...</div>
+    </div>
+
+
+
+    <!-- Results Section -->
+    <section class="results" id="results">
+      <div class="results__header">
+        📊 Prediction Results
+      </div>
+      <div class="results__grid" id="results-grid">
+        <!-- Dynamically populated by script.js -->
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="glass-card info-section">
+      <div class="info-section__title">
+        💡 How It Works
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-card__icon">📸</span>
+          <div class="info-card__title">Image-Based Detection</div>
+          <p class="info-card__text">
+            Analyzes the visual structure of QR code images directly — no need to decode or scan the embedded URL first.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon">🧠</span>
+          <div class="info-card__title">Dual Model Comparison</div>
+          <p class="info-card__text">
+            Compares predictions from a Custom CNN (trained from scratch) and MobileNetV2 (transfer learning) for robust analysis.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon">⚡</span>
+          <div class="info-card__title">Real-Time Inference</div>
+          <p class="info-card__text">
+            Images are resized to 224×224 and normalised before being fed through the models for instant classification.
+          </p>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon">🔬</span>
+          <div class="info-card__title">Trained on 23K+ Samples</div>
+          <p class="info-card__text">
+            Both models were trained and validated on a balanced dataset of benign and malicious QR codes with rigorous evaluation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>QR Shield &middot; ITE-5410 Deep Learning Project &middot; Humber College</p>
+      <p style="margin-top: 0.4rem;">Built with TensorFlow, Flask & ❤️</p>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
